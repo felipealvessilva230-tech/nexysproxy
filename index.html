@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08060d"><title>NEXUS AIM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#08060d;--card:#120e1c;--bd:#241c36;--p:#8b5cf6;--p2:#a78bfa;--tx:#ece8f6;--mut:#8b84a0;--ok:#4ade80;--er:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.hd{font-family:Rajdhani,Inter,sans-serif;letter-spacing:.04em;margin:0}
+#app{max-width:480px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px #0006}
+.mut{color:var(--mut);font-size:13px}.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
+.logo{font:700 22px Rajdhani;letter-spacing:.2em}.logo b{color:var(--p2)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{width:100%;background:var(--p);border:0;border-radius:14px;padding:13px;font-weight:600;letter-spacing:.06em;transition:.2s}
+.btn:active{transform:scale(.98)}.btn.g{background:transparent;border:1px solid var(--bd);color:var(--p2)}.btn:disabled{opacity:.5}
+input,select{width:100%;background:#0c0914;border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font:inherit;margin:4px 0 10px}
+input:focus,select:focus{outline:none;border-color:var(--p)}label{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;text-align:left;position:relative}
+.tool .ic{font-size:26px;color:var(--p2)}.tool h3{font-size:16px;margin:6px 0 2px}.tool p{margin:0;font-size:12px;color:var(--mut)}
+.star{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mut);font-size:18px}.star.on{color:var(--p2)}
+.chip{flex:1;background:#0c0914;border:1px solid var(--bd);border-radius:12px;padding:11px 6px;text-align:center;font-weight:500}
+.chip.on{border-color:var(--p);background:#1b1330;color:var(--p2)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#0b0813ee;backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px;z-index:5}
+.nav button{flex:1;max-width:110px;background:none;border:0;color:var(--mut);font-size:11px;padding:6px;border-radius:12px}.nav i{display:block;font-style:normal;font-size:20px}
+.nav .on{color:var(--p2);background:#1b1330}
+.val{background:#0c0914;border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}.val b{display:block;font:700 28px Rajdhani;color:var(--p2)}
+.msg{padding:10px 12px;border-radius:12px;font-size:13px;margin-top:10px}.msg.er{background:#2a1115;color:var(--er)}.msg.ok{background:#10241a;color:var(--ok)}
+input[type=range]{padding:0;accent-color:var(--p);margin:8px 0}
+.bar{height:6px;background:#0c0914;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.sp1{width:16px;height:16px;border:2px solid #fff4;border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
+.back{background:none;border:0;color:var(--p2);padding:0 0 10px;font-weight:500}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;background:#1b1330;color:var(--p2)}.tag.bad{background:#2a1115;color:var(--er)}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);font-size:13px}.kv:last-child{border:0}
+#splash{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;animation:out .5s 1s forwards}
+#splash .logo{font-size:34px;animation:pop 1s both}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b1330;border:1px solid var(--p);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30}#toast.s{opacity:1}
+.nomo *{animation:none!important;transition:none!important}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes rot{to{transform:rotate(360deg)}}@keyframes out{to{opacity:0;visibility:hidden}}@keyframes pop{from{opacity:0;letter-spacing:.6em}}
+body{background:radial-gradient(900px 520px at 90% -10%,#2b1458 0,transparent 60%),radial-gradient(700px 500px at -15% 45%,#1d0f3b 0,transparent 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#8b5cf60b 1px,transparent 1px),linear-gradient(90deg,#8b5cf60b 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 25%,#000,transparent 75%);animation:grid 16s linear infinite}
+@keyframes grid{to{background-position:0 44px,44px 0}}
+#fx{position:fixed;inset:0;pointer-events:none}#app{position:relative;z-index:1}
+.logo{-webkit-text-fill-color:transparent;background:linear-gradient(100deg,#fff 0,#c4b5fd 38%,#e879f9 52%,#fff 68%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 4.5s linear infinite}.logo b{-webkit-text-fill-color:transparent}
+@keyframes shine{to{background-position:-220% 0}}
+.card{background:linear-gradient(160deg,#181028,#100b1a);transition:transform .25s,border-color .25s}.card:hover{border-color:#4a2f86}
+.btn{background:linear-gradient(135deg,#7c3aed,#a855f7 60%,#d946ef);position:relative;overflow:hidden;box-shadow:0 8px 22px #7c3aed55}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.8s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.btn.g{background:#ffffff08;box-shadow:none}.btn.g::before{display:none}
+.chip{position:relative;overflow:hidden;transition:.2s}.chip.on{box-shadow:inset 0 0 0 1px var(--p),0 0 18px #8b5cf633;transform:translateY(-1px)}
+.tool{overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.tool:hover,.tool:active{transform:translateY(-3px);border-color:var(--p);box-shadow:0 10px 26px #8b5cf62e}
+.tool .ic{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#2a1858,#1b1330);font-size:22px;box-shadow:inset 0 0 0 1px #8b5cf655;transition:.3s}.tool:hover .ic{transform:rotate(-6deg) scale(1.08)}
+.rp{position:absolute;border-radius:50%;background:#ffffff30;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(1);opacity:0}}
+.pg>*:not(.nav){animation:up .55s cubic-bezier(.2,.8,.2,1) both}.pg>:nth-child(2){animation-delay:.06s}.pg>:nth-child(3){animation-delay:.12s}.pg>:nth-child(4){animation-delay:.18s}.pg>:nth-child(5){animation-delay:.24s}.pg>:nth-child(6){animation-delay:.3s}.pg .tool{animation:up .5s both}
+.tag:not(button){display:inline-flex;align-items:center;gap:6px}.tag:not(button)::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pl 1.8s infinite}.tag.bad::before{background:var(--er)!important;box-shadow:0 0 8px var(--er)!important}
+@keyframes pl{50%{opacity:.35}}
+.bar i{background:linear-gradient(90deg,#7c3aed,#d946ef);position:relative;transition:width .8s}.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:sw2 2.2s linear infinite}@keyframes sw2{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:456px;margin:0 auto;border:1px solid var(--bd);border-radius:22px;padding:8px;box-shadow:0 10px 30px #000a}
+.nav button{transition:.25s}.nav .on{background:linear-gradient(180deg,#2a1858,#1b1330);box-shadow:inset 0 0 0 1px #8b5cf655,0 0 18px #8b5cf633}.nav .on i{animation:bob .5s}@keyframes bob{50%{transform:translateY(-4px) scale(1.18)}}
+.val{background:linear-gradient(160deg,#1c1332,#0c0914);position:relative;overflow:hidden}.val::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--p),transparent)}
+.val b{font-size:36px;background:linear-gradient(180deg,#fff,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.val.in{animation:pop2 .55s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop2{from{opacity:0;transform:scale(.85)}}
+svg circle,svg rect{transition:fill .35s,filter .35s}svg [fill="#8b5cf6"]{filter:drop-shadow(0 0 9px #8b5cf6)}
+.sp-in{text-align:center}.ring{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;border:2px solid #8b5cf62e;border-top-color:var(--p2);border-right-color:#d946ef;animation:rot 1s linear infinite;box-shadow:0 0 30px #8b5cf655}
+.ld{width:160px;height:3px;background:#1b1330;margin:20px auto 0;border-radius:3px;overflow:hidden}.ld i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#d946ef);transform:translateX(-100%);animation:ld 1.3s ease-out forwards}@keyframes ld{to{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="splash"><div class="sp-in"><div class="ring"></div><div class="logo">NEXUS <b>AIM</b></div><div class="ld"><i></i></div></div></div><canvas id="fx"></canvas><div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={},LS={g(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]??d)}catch{return mem[k]??d}},s(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const rid=()=>{const b=new Uint8Array(4);crypto.getRandomValues(b);return[...b].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')};
+let D=LS.g('nx_data',null)||{name:'Jogador',id:'NX-'+rid(),favs:['headshot','norecoil'],prefs:{},profiles:[],hist:[],ui:{motion:true},diag:{},sess:null,form:{brand:'Samsung',model:'',ram:'4 GB',style:'Equilibrado',aim:'Red Dot',ctl:'3 dedos',cur:''},regen:0};
+const save=()=>LS.s('nx_data',D);
+const fmt=t=>new Date(t).toLocaleDateString('pt-BR');
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const ffUrl=p=>IOS?'https://apps.apple.com/app/id1300146617':`intent://#Intent;package=${p};S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id='+p)};end`;
+const ffBtn=(p,l)=>`<a class="btn" href="${ffUrl(p)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">▶ ${l}</a>`;
+const ADM_HASH='d93ce21d62be5b9d5d9cfa7730d858e243a364635659c5f72559173a43bfd09f';
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const FM={'90 FPS':'Boa opção para a maioria dos aparelhos intermediários e topo de linha.','120 FPS':'Exige tela de 120 Hz e aparelho potente. Pode esquentar mais.','144 FPS':'Só para telas de 144 Hz e aparelhos topo de linha. Gasta mais bateria.'};
+/* ===== KEY API (adaptador) =====
+ Protótipo: usa localStorage como "servidor". Em produção, troque cada método por fetch('/api/keys/...')
+ e deixe a validação, expiração e bloqueio SOMENTE no servidor. */
+const KeyAPI={
+ db(){return LS.g('nx_db',[])},sv(a){LS.s('nx_db',a)},wait:ms=>new Promise(r=>setTimeout(r,ms)),
+ async create(days){await this.wait(250);const a=this.db(),c='NXS-'+rid()+'-'+rid()+'-'+rid();a.unshift({code:c,days,created:Date.now(),blocked:false,usedBy:null,at:null,exp:null});this.sv(a);return c},
+ async validate(code,uid){await this.wait(700);const a=this.db(),k=a.find(x=>x.code===code.trim().toUpperCase());
+  if(!k)return{err:'Key inválida. Confira o código e tente novamente.'};
+  if(k.blocked)return{err:'Esta key está bloqueada.'};
+  if(k.usedBy&&k.usedBy!==uid)return{err:'Esta key já foi utilizada em outra conta.'};
+  if(k.exp&&Date.now()>k.exp)return{err:'Esta key expirou.'};
+  if(!k.usedBy){k.usedBy=uid;k.at=Date.now();k.exp=k.days?k.at+k.days*864e5:null;this.sv(a)}
+  return{key:k}},
+ info(c){return this.db().find(x=>x.code===c)},
+ status(c){const k=this.info(c);if(!k||k.blocked)return'bloqueada';if(k.exp&&Date.now()>k.exp)return'expirada';return'ativa'},
+ toggle(c){const a=this.db(),k=a.find(x=>x.code===c);if(k){k.blocked=!k.blocked;this.sv(a)}}
+};
+/* ===== Ferramentas (módulos) ===== id,nome,ícone,descrição,modos,presets,sliders,dicas,diag */
+const T=[
+['headshot','Headshot Config','◎','Escolha a região-alvo e veja ajustes recomendados.',['Peito','Pescoço','Cabeça'],[[62,48],[74,60],[86,72]],['Sensib. vertical','Controle de arrasto'],['Comece por Peito e suba aos poucos.','Teste no treino por 5 minutos a cada ajuste.','Mude um valor por vez para sentir a diferença.']],
+['norecoil','No Recoil','⇣','Controle de recuo com ajustes e dicas.',['Leve','Médio','Forte'],[[55,70],[68,60],[80,50]],['Sensib. vertical','Suavidade'],['Puxe levemente para baixo ao disparar em rajada.','Armas de rajada longa pedem mais controle.','Treine rajadas curtas antes das longas.']],
+['stabilizer','Aim Stabilizer','◈','Estabilidade e controle de movimento da mira.',['Estável','Equilibrado','Rápido'],[[70,45],[60,60],[50,78]],['Estabilidade','Resposta'],['Apoie os dedos de forma firme e relaxada.','Evite movimentos bruscos com o polegar.','Reduza a sensibilidade se a mira “foge”.']],
+['smooth','Smooth Touch','≋','Diagnóstico de toque e fluidez da tela.',['Fluido','Balanceado','Preciso'],[[75,60],[65,70],[55,80]],['Fluidez','Resposta de toque'],['Limpe a tela e retire películas grossas.','Feche apps em segundo plano antes de jogar.','Ative o modo de jogo do aparelho, se houver.'],1],
+['slow','Slow Character','⇢','Para quem sente o personagem pesado ou lento.',['Leve','Normal','Ágil'],[[55,50],[68,60],[80,70]],['Sensib. de movimento','Tamanho do botão'],['Aumente o botão de movimento para ganhar precisão.','Posicione o polegar no centro do botão.','Verifique se o aparelho não está esquentando.'],1],
+['drag','Drag Headshot','⇡','Controle de arrasto curto, médio e longo.',['Curto','Médio','Longo'],[[55,62],[70,68],[85,74]],['Distância do arrasto','Velocidade'],['Arrasto curto: mais controle, menos alcance.','Arrasto longo exige mais sensibilidade.','Mantenha o movimento em linha reta.']],
+['lock','Aim Lock','⌖','Consistência de mira com preferências salvas.',['Consistente','Flexível'],[[72,55],[62,68]],['Consistência','Suavidade'],['Use sempre a mesma posição de dedos.','Salve seu perfil quando achar um bom ajuste.']],
+['magic','Magic Touch','✦','Personalização da resposta e fluidez do toque.',['Suave','Normal','Rápido'],[[60,75],[70,65],[80,55]],['Resposta','Fluidez'],['Resposta alta pede mais controle.','Combine com o Smooth Touch para melhores resultados.']],
+['dpi','DPI Config','▭','Registre e compare dados de tela e DPI do aparelho.',[],[],[],['Registre uma leitura e compare depois de mudar configurações.','Resolução e densidade da tela afetam a sensação do toque.'],1],
+['lag','Lag Fix','⚡','Diagnóstico de travamentos, atrasos e estabilidade.',[],[],[],['Feche apps pesados e libere armazenamento.','Prefira Wi-Fi 5 GHz ou 4G/5G estável.','Deixe o aparelho esfriar se estiver quente.'],1],
+['fps','FPS Boost','▲','Escolha a taxa de quadros alvo e veja se sua tela acompanha.',['90 FPS','120 FPS','144 FPS'],[[70,60],[80,70],[90,78]],['Estabilidade','Fluidez'],['As opções de 90, 120 e 144 FPS só aparecem no jogo se o aparelho suportar.','No jogo, use gráficos “Suave” se houver quedas.','Ative o modo desempenho nas configurações do aparelho.'],1]
+].map(a=>({id:a[0],n:a[1],i:a[2],d:a[3],m:a[4],pr:a[5],sl:a[6],tips:a[7],dg:a[8]}));
+let S={tab:'home',tool:null,admin:false,adminOk:false,gate:false,busy:null,msg:null,gen:null,splash:true};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',1800)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiado!')}catch{toast('Não foi possível copiar')}};
+const left=()=>{const k=KeyAPI.info(D.sess);return k&&k.exp?Math.max(0,Math.ceil((k.exp-Date.now())/864e5)):null};
+const nav=()=>`<div class="nav">${[['home','⌂','Home'],['tools','▦','Ferramentas'],['sensi','◎','Sensi'],['profile','☺','Perfil']].map(n=>`<button class="${S.tab==n[0]&&!S.tool?'on':''}" data-a="tab" data-v="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join('')}</div>`;
+function adminV(){const a=KeyAPI.db();return`<button class="back" data-a="closeadmin">← Voltar</button><h2 class="hd">Gerenciar keys</h2><p class="mut">Modo protótipo: as keys ficam salvas neste navegador. Em produção, isso roda no servidor.</p>
+<div class="card"><label>Gerar nova key</label><div class="grid">${[['1 dia',1],['7 dias',7],['30 dias',30],['90 dias',90],['Permanente',0]].map(t=>`<button class="chip" data-a="mk" data-v="${t[1]}">${t[0]}</button>`).join('')}</div></div>
+${a.map(k=>{const st=KeyAPI.status(k.code);return`<div class="card"><div class="row sp"><b style="font-size:13px">${k.code}</b><span class="tag ${st!='ativa'?'bad':''}">${st}</span></div><div class="mut">${k.days?k.days+' dias':'Permanente'} · ${k.usedBy?'usada em '+fmt(k.at):'não usada'}</div><div class="row" style="margin-top:8px"><button class="chip" data-a="cp" data-v="${k.code}">Copiar</button><button class="chip" data-a="tg" data-v="${k.code}">${k.blocked?'Desbloquear':'Bloquear'}</button></div></div>`}).join('')||'<p class="mut">Nenhuma key gerada ainda.</p>'}`}
+function gateV(){return`<button class="back" data-a="closegate">← Voltar</button><div class="card"><h3 style="font-size:20px">Acesso de administrador</h3><p class="mut">Digite a chave de acesso para gerenciar keys.</p><input id="adm" type="password" placeholder="Chave de acesso" autocomplete="off"><button class="btn" data-a="adminlogin">ENTRAR</button>${S.msg?`<div class="msg ${S.msg[0]}">${S.msg[1]}</div>`:''}</div>`}
+function actV(){return`<div style="padding-top:40px"><div class="logo" style="text-align:center;font-size:30px">NEXUS <b>AIM</b></div><p class="mut" style="text-align:center">Central de configuração para Free Fire</p>
+<div class="card" style="margin-top:28px"><h3 style="font-size:20px">Ativar acesso</h3><label>Sua key</label><input id="key" placeholder="NXS-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" value="">
+<button class="btn" data-a="act" ${S.busy=='act'?'disabled':''}>${S.busy=='act'?'<span class="sp1"></span>VALIDANDO...':'ATIVAR ACESSO'}</button>${S.msg?`<div class="msg ${S.msg[0]}">${S.msg[1]}</div>`:''}</div>
+<button class="btn g" data-a="admin">Gerenciar keys (dev)</button></div>`}
+function homeV(){const l=left(),k=KeyAPI.info(D.sess),st=KeyAPI.status(D.sess),pct=l==null?100:Math.min(100,l/(k.days||1)*100);
+return`<div class="row sp"><div class="logo">NEXUS <b>AIM</b></div><span class="tag">${st}</span></div>
+<h2 style="margin:18px 0 12px;font-size:26px">Olá, ${esc(D.name)}</h2>
+<div class="card"><div class="row sp"><span class="mut">Licença</span><b>${l==null?'Permanente':l+(l==1?' dia':' dias')+' restantes'}</b></div><div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div></div>
+<button class="card" style="width:100%;text-align:left;background:linear-gradient(135deg,#1b1330,#120e1c)" data-a="tab" data-v="tools"><div class="row sp"><div><h3 style="font-size:22px">Ferramentas</h3><div class="mut">${T.length} módulos disponíveis</div></div><span style="font-size:28px;color:var(--p2)">→</span></div></button>
+<div class="row" style="margin-top:4px">${ffBtn('com.dts.freefireth','FREE FIRE')}${IOS?'':ffBtn('com.dts.freefiremax','FREE FIRE MAX')}</div><p class="mut" style="margin:6px 0 0">${IOS?'No iPhone, abre a página do jogo na App Store.':'Funciona no Android. Se o jogo não estiver instalado, abre a Play Store.'}</p>
+<h3 style="margin:16px 0 8px">Favoritas</h3><div class="grid">${D.favs.map(id=>T.find(t=>t.id==id)).filter(Boolean).map(t=>`<button class="tool" data-a="open" data-v="${t.id}"><div class="ic">${t.i}</div><h3>${t.n}</h3></button>`).join('')||'<p class="mut">Toque na estrela de uma ferramenta.</p>'}</div>
+<h3 style="margin:16px 0 8px">Novidades</h3><div class="card"><b>Gerador de sensibilidade</b><div class="mut">Gere e salve perfis na aba Sensi.</div></div><div class="card"><b>Diagnóstico de aparelho</b><div class="mut">Lag Fix, FPS Boost e DPI Config medem seu aparelho.</div></div>`}
+function toolsV(){return`<h2 class="hd" style="font-size:26px;margin-bottom:12px">Ferramentas</h2><div class="grid">${T.map((t,i)=>`<div class="tool" style="animation-delay:${i*40}ms"><button class="star ${D.favs.includes(t.id)?'on':''}" data-a="fav" data-v="${t.id}">★</button><div data-a="open" data-v="${t.id}" style="cursor:pointer"><div class="ic">${t.i}</div><h3>${t.n}</h3><p>${t.d}</p></div></div>`).join('')}</div>`}
+function bodySvg(m){const on=i=>m==i?'#8b5cf6':'#241c36';return`<svg viewBox="0 0 120 130" width="120" style="display:block;margin:0 auto 10px"><circle cx="60" cy="28" r="20" fill="${on('Cabeça')}"/><rect x="52" y="48" width="16" height="12" rx="4" fill="${on('Pescoço')}"/><rect x="30" y="60" width="60" height="60" rx="16" fill="${on('Peito')}"/></svg>`}
+function toolV(){const t=T.find(x=>x.id==S.tool),p=D.prefs[t.id]||{mode:null,v:t.pr.length?t.pr[Math.min(1,t.pr.length-1)].slice():[]};
+const dg=D.diag[t.id]||[],r=dg[0];
+return`<button class="back" data-a="back">← Ferramentas</button><div class="row"><span style="font-size:30px;color:var(--p2)">${t.i}</span><div><h2 style="font-size:24px">${t.n}</h2><div class="mut">${t.d}</div></div></div>
+${t.m.length?`<div class="card" style="margin-top:14px">${t.id=='headshot'?bodySvg(p.mode):''}<div class="row">${t.m.map(m=>`<button class="chip ${p.mode==m?'on':''}" data-a="mode" data-v="${m}">${m}</button>`).join('')}</div><div class="mut" style="margin-top:8px">Seleção atual: <b style="color:var(--p2)">${p.mode||'nenhuma'}</b></div>${FM[p.mode]?`<div class="msg" style="background:#1b1330;color:var(--p2)">${FM[p.mode]}</div>`:''}
+${t.sl.map((s,i)=>`<div style="margin-top:12px"><div class="row sp"><label>${s}</label><b id="o${i}">${p.v[i]}</b></div><input type="range" min="0" max="100" value="${p.v[i]}" data-sl="${i}"></div>`).join('')}
+<button class="btn" data-a="savep" style="margin-top:6px">SALVAR AJUSTES</button></div>`:''}
+${t.dg?`<div class="card" style="margin-top:14px"><button class="btn" data-a="diag" ${S.busy=='diag'?'disabled':''}>${S.busy=='diag'?'<span class="sp1"></span>MEDINDO...':'RODAR DIAGNÓSTICO'}</button><p class="mut">Mede o seu navegador/aparelho, não altera nada no Free Fire.</p>
+${r?`<div class="kv"><span>FPS médio</span><b>${r.fps}</b></div><div class="kv"><span>Pior quadro</span><b>${r.worst} ms</b></div><div class="kv"><span>Núcleos / Memória</span><b>${r.cores} / ${r.mem}</b></div><div class="kv"><span>Tela / Densidade</span><b>${r.scr} @${r.dpr}x</b></div><div class="kv"><span>Toques / Rede</span><b>${r.touch} / ${r.net}</b></div>${t.id=='fps'?`<div class="kv"><span>Tela (medida no navegador)</span><b>${[[90,85],[120,115],[144,138]].map(x=>x[0]+(r.fps>=x[1]?' ✓':' ✗')).join(' · ')}</b></div><p class="mut">Alguns navegadores limitam a medição a 60 Hz mesmo em telas mais rápidas.</p>`:''}<div class="msg ${r.fps>=50?'ok':'er'}">${r.fps>=50?'Fluidez boa. Seu aparelho está respondendo bem.':'Fluidez abaixo do ideal. Feche apps em segundo plano e reduza os gráficos.'}</div>`:''}
+${dg.length>1?`<h3 style="margin:12px 0 4px;font-size:15px">Leituras anteriores</h3>${dg.slice(1).map(x=>`<div class="kv"><span>${fmt(x.at)}</span><span>${x.fps} FPS · ${x.scr}</span></div>`).join('')}`:''}</div>`:''}
+<div class="card"><h3 style="font-size:16px;margin-bottom:6px">Dicas</h3>${t.tips.map(x=>`<div class="mut" style="padding:4px 0">• ${x}</div>`).join('')}</div>`}
+const CAT={Android:{Samsung:{'Linha A':['A06','A16','A26','A36','A56'],'Linha S':['S23','S24','S24 Ultra','S25','S25 Ultra'],'Linha M':['M15','M35','M55'],'Linha Z':['Z Flip6','Z Fold6']},Xiaomi:{Redmi:['Redmi 13C','Redmi 14C','Redmi Note 13','Redmi Note 14'],Poco:['Poco M6','Poco X6','Poco X7','Poco F6'],'Xiaomi (principal)':['14T','15']},Motorola:{'Moto G':['G24','G35','G55','G85'],'Moto E':['E14','E15'],Edge:['Edge 50 Fusion','Edge 50 Pro','Edge 60']},Realme:{'Série C':['C61','C63','C67'],'Série Número':['12','13','14']},Infinix:{Hot:['Hot 40i','Hot 50','Hot 50i'],Note:['Note 40','Note 50'],Smart:['Smart 8','Smart 9']}},iOS:{Apple:{'iPhone SE':['iPhone SE (2020)','iPhone SE (2022)']}}};
+[[11,['','Pro','Pro Max']],[12,['mini','','Pro','Pro Max']],[13,['mini','','Pro','Pro Max']],[14,['','Plus','Pro','Pro Max']],[15,['','Plus','Pro','Pro Max']],[16,['','Plus','Pro','Pro Max']]].forEach(([n,a])=>CAT.iOS.Apple['iPhone '+n]=a.map(x=>('iPhone '+n+' '+x).trim()));
+function fixForm(ch){const f=D.form;if(ch=='f_plat')f.brand=f.line=f.model='';if(ch=='f_brand')f.line=f.model='';if(ch=='f_line')f.model='';
+const c=CAT[f.plat]||CAT.Android;if(!f.brand||!(f.brand in c)&&!(f.plat=='Android'&&f.brand=='Outra marca'))f.brand=Object.keys(c)[0];
+if(c[f.brand]){const l=Object.keys(c[f.brand]);if(!l.includes(f.line))f.line=l[0];const m=c[f.brand][f.line];if(!m.includes(f.model))f.model=m[0]}save()}
+function devSel(f){const o=(id,l,a)=>`<label>${l}</label><select id="f_${id}" ${id=='ram'?'':'data-cas="1"'}>${a.map(x=>`<option ${f[id]==x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const c=CAT[f.plat]||CAT.Android,br=Object.keys(c).concat(f.plat=='Android'?['Outra marca']:[]),ln=Object.keys(c[f.brand]||{}),md=(c[f.brand]||{})[f.line]||[];
+return o('plat','Dispositivo',['Android','iOS'])+o('brand','Marca',br)+(c[f.brand]?o('line','Linha',ln)+o('model','Modelo',md):`<label>Modelo</label><input id="f_model" placeholder="Ex.: Galaxy A15" value="${esc(f.model)}">`)+(f.plat=='Android'?o('ram','RAM',['2 GB','3 GB','4 GB','6 GB','8 GB','12 GB+']):'')}
+function sensiV(){const f=D.form,sel=(id,l,o)=>`<label>${l}</label><select id="f_${id}">${o.map(x=>`<option ${f[id]==x?'selected':''}>${x}</option>`).join('')}</select>`,g=S.gen;
+return`<h2 class="hd" style="font-size:26px;margin-bottom:12px">Gerador de sensi</h2><div class="card">${devSel(f)}${sel('style','Estilo de jogo',['Rusher','Equilibrado','Preciso'])}${sel('aim','Modo de mira preferido',['Red Dot','Mira 2x','Mira 4x','AWM'])}${sel('ctl','Tipo de controle',['2 dedos','3 dedos','4 dedos'])}
+<label>Sensibilidade atual (opcional)</label><input id="f_cur" type="number" min="0" max="100" placeholder="0 a 100" value="${esc(f.cur)}">
+<div class="row"><button class="btn" data-a="gen" ${S.busy=='gen'?'disabled':''}>${S.busy=='gen'?'<span class="sp1"></span>GERANDO':'GERAR SENSI'}</button>${g?'<button class="btn g" data-a="regen">REGERAR</button>':''}</div></div>
+${g?`<div class="grid">${g.map(x=>`<div class="val"><span class="mut">${x[0]}</span><b data-n="${x[1]}">${x[1]}</b></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn g" data-a="cpall">COPIAR TUDO</button><button class="btn g" data-a="saveprof">SALVAR PERFIL</button></div><p class="mut">Valores são sugestões iniciais. Ajuste no treino do jogo.</p>`:''}
+${D.profiles.length?`<h3 style="margin:16px 0 8px">Perfis salvos</h3>${D.profiles.map((p,i)=>`<div class="card"><div class="row sp"><b>${esc(p.n)}</b><button class="tag" data-a="delp" data-v="${i}" style="border:0">remover</button></div><div class="mut">${p.v.map(x=>x[0]+' '+x[1]).join(' · ')}</div></div>`).join('')}`:''}`}
+function profV(){const k=KeyAPI.info(D.sess),l=left();
+return`<h2 class="hd" style="font-size:26px;margin-bottom:12px">Perfil</h2><div class="card"><label>Nome de usuário</label><input id="uname" value="${esc(D.name)}" maxlength="20"><button class="btn g" data-a="rename">Salvar nome</button>
+<div class="kv"><span>ID</span><b>${D.id}</b></div><div class="kv"><span>Licença</span><b>${KeyAPI.status(D.sess)}</b></div><div class="kv"><span>Ativação</span><b>${k?fmt(k.at):'-'}</b></div><div class="kv"><span>Expiração</span><b>${k&&k.exp?fmt(k.exp)+' ('+l+'d)':'Permanente'}</b></div></div>
+<div class="card"><h3 style="font-size:16px;margin-bottom:6px">Histórico de keys</h3>${D.hist.map(h=>`<div class="kv"><span>${h.code}</span><span class="mut">${fmt(h.at)}</span></div>`).join('')||'<p class="mut">Vazio</p>'}</div>
+<div class="card"><h3 style="font-size:16px;margin-bottom:6px">Favoritas</h3><div class="mut">${D.favs.map(id=>T.find(t=>t.id==id)?.n).filter(Boolean).join(', ')||'Nenhuma'}</div></div>
+<div class="card"><div class="row sp"><span>Animações</span><button class="chip ${D.ui.motion?'on':''}" style="flex:none;width:80px" data-a="motion">${D.ui.motion?'Ligadas':'Desligadas'}</button></div></div>
+<button class="btn g" data-a="admin" style="margin-bottom:10px">Gerenciar keys (dev)</button><button class="btn g" data-a="logout">Sair</button>`}
+function R(){const a=$('#app');document.body.className=D.ui.motion?'':'nomo';
+let h;if(S.gate)h=gateV();else if(S.admin&&S.adminOk)h=adminV();else if(!D.sess||KeyAPI.status(D.sess)!='ativa')h=actV();else{h=S.tool?toolV():({home:homeV,tools:toolsV,sensi:sensiV,profile:profV})[S.tab]();h+=nav()}
+a.innerHTML=h;const kk=[S.gate,S.admin,S.tab,S.tool,!!D.sess].join();if(kk!==R.k){R.k=kk;a.classList.remove('pg');void a.offsetWidth;a.classList.add('pg')}else a.classList.remove('pg');
+if(S.pop){S.pop=false;document.querySelectorAll('.val').forEach(v=>v.classList.add('in'));document.querySelectorAll('.val b[data-n]').forEach((b,i)=>{const n=+b.dataset.n,t0=performance.now()+i*70,f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/700));b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};b.textContent=0;requestAnimationFrame(f)})}}
+function gen(){const f=D.form;let s=[f.plat,f.brand,f.line,f.model,f.ram,f.style,f.aim,f.ctl,f.cur,D.regen].join('|'),h=1779033703;for(const c of s)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;s=h>>>0;
+const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let b={Rusher:93,Equilibrado:86,Preciso:79}[f.style]+{'2 GB':-3,'3 GB':-2,'4 GB':0,'6 GB':1,'8 GB':2,'12 GB+':3}[f.plat=='iOS'?'6 GB':f.ram]+{'2 dedos':-2,'3 dedos':0,'4 dedos':2}[f.ctl];
+const c=parseFloat(f.cur);if(!isNaN(c))b=b*.7+Math.max(0,Math.min(100,c))*.3;
+return[['Geral',0],['Red Dot',-3],['Mira 2x',-6],['Mira 4x',-9],['AWM',-14],['Olhadinha',-8]].map(x=>[x[0],Math.max(1,Math.min(100,Math.round(b+x[1]+(f.aim==x[0]?3:0)+rnd()*8-4)))])}
+const readForm=()=>{for(const k of['plat','brand','line','model','ram','style','aim','ctl','cur']){const e=$('#f_'+k);if(e)D.form[k]=e.value}save()};
+async function diag(){S.busy='diag';R();const t=[];await new Promise(r=>{let l=performance.now(),st=l;const f=n=>{t.push(n-l);l=n;n-st<1200?requestAnimationFrame(f):r()};requestAnimationFrame(f)});t.shift();
+const c=navigator.connection,m=t.reduce((a,b)=>a+b,0)/t.length,r={at:Date.now(),fps:Math.round(1000/m),worst:Math.round(Math.max(...t)),cores:navigator.hardwareConcurrency||'?',mem:navigator.deviceMemory?navigator.deviceMemory+' GB+':'n/d',scr:screen.width+'×'+screen.height,dpr:devicePixelRatio,touch:navigator.maxTouchPoints,net:c?.effectiveType||'n/d'};
+D.diag[S.tool]=[r,...(D.diag[S.tool]||[])].slice(0,5);save();S.busy=null;R()}
+const A={
+ tab(v){S.tab=v;S.tool=null;scrollTo(0,0)},open(v){S.tool=v;scrollTo(0,0)},back(){S.tool=null},
+ admin(){S.msg=null;S.admin=S.adminOk;S.gate=!S.adminOk},closeadmin(){S.admin=false},closegate(){S.gate=false;S.msg=null},
+ async adminlogin(){const v=($('#adm').value||'').trim().toUpperCase();if(!v){S.msg=['er','Digite a chave de acesso.'];return}
+  try{if(await sha(v)===ADM_HASH){S.adminOk=true;S.admin=true;S.gate=false;S.msg=null;toast('Acesso de administrador liberado')}else S.msg=['er','Chave de acesso incorreta.']}catch{S.msg=['er','Não foi possível verificar a chave neste navegador.']}},
+ async mk(v){const c=await KeyAPI.create(+v);toast('Key criada: '+c);R()},cp(v){copy(v)},tg(v){KeyAPI.toggle(v)},
+ async act(){const code=$('#key').value;if(!code.trim()){S.msg=['er','Digite sua key.'];return}S.busy='act';S.msg=null;R();
+  const r=await KeyAPI.validate(code,D.id);S.busy=null;if(r.err){S.msg=['er',r.err];return}
+  D.sess=r.key.code;if(!D.hist.some(h=>h.code==D.sess))D.hist.unshift({code:D.sess,at:Date.now()});save();S.msg=null;S.tab='home';toast('Acesso ativado!')},
+ fav(v){D.favs=D.favs.includes(v)?D.favs.filter(x=>x!=v):[...D.favs,v];save()},
+ mode(v){const t=T.find(x=>x.id==S.tool);D.prefs[t.id]={mode:v,v:t.pr[t.m.indexOf(v)].slice()};save()},
+ savep(){const t=T.find(x=>x.id==S.tool);D.prefs[t.id]=D.prefs[t.id]||{mode:null,v:t.pr[1].slice()};save();toast('Ajustes salvos')},
+ diag,
+ async gen(){readForm();S.busy='gen';R();await KeyAPI.wait(600);S.busy=null;S.gen=gen();S.pop=true},
+ regen(){readForm();D.regen++;S.gen=gen();S.pop=true;save()},
+ cpall(){copy(S.gen.map(x=>x[0]+': '+x[1]).join('\n'))},
+ saveprof(){D.profiles.unshift({n:(D.form.model||D.form.brand)+' · '+D.form.style,v:S.gen});save();toast('Perfil salvo')},
+ delp(v){D.profiles.splice(+v,1);save()},
+ rename(){const n=$('#uname').value.trim();if(n){D.name=n;save();toast('Nome atualizado')}},
+ motion(){D.ui.motion=!D.ui.motion;save()},
+ logout(){D.sess=null;S.adminOk=false;S.admin=false;save();S.tab='home'}
+};
+$('#app').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(!f)return;if(S.tab=='sensi'&&!S.tool&&b.dataset.a!='gen')readForm();await f(b.dataset.v);R()});
+$('#app').addEventListener('input',e=>{const i=e.target.dataset.sl;if(i==null)return;const t=T.find(x=>x.id==S.tool),p=D.prefs[t.id]||(D.prefs[t.id]={mode:null,v:t.pr[1].slice()});p.v[i]=+e.target.value;$('#o'+i).textContent=e.target.value;save()});
+$('#app').addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.tool');if(!b||!D.ui.motion)return;const r=b.getBoundingClientRect(),s=document.createElement('i'),d=Math.max(r.width,r.height)*2;s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
+(()=>{const c=$('#fx'),x=c.getContext('2d'),P=[],N=34,mq=matchMedia('(prefers-reduced-motion: reduce)');let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.6});
+const f=()=>{requestAnimationFrame(f);x.clearRect(0,0,W,H);if(!D.ui.motion||mq.matches||document.hidden)return;
+for(const p of P){p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;x.fillStyle='rgba(167,139,250,.55)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle=`rgba(139,92,246,${.16*(1-d/110)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}};f()})();
+$('#app').addEventListener('change',e=>{if(e.target.dataset.cas){readForm();fixForm(e.target.id);R()}});
+D.form.plat=D.form.plat||'Android';fixForm();
+R();setTimeout(()=>$('#splash')?.remove(),1500);
+</script></body></html>
